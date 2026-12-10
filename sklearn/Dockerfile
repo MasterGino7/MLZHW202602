@@ -1,6 +1,5 @@
 FROM public.ecr.aws/lambda/python:3.13
-
-RUN pip install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/
 
 RUN uv pip install --python 3.13 --target "${LAMBDA_TASK_ROOT}" --no-cache scikit-learn
 
